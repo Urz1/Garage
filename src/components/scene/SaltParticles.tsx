@@ -5,15 +5,20 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { sceneState } from "@/lib/timeline";
 
+function deterministicRand(seed: number): number {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 export function SaltParticles({ count }: { count: number }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 10;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 6;
+      arr[i * 3] = (deterministicRand(i * 3 + 1) - 0.5) * 10;
+      arr[i * 3 + 1] = (deterministicRand(i * 3 + 2) - 0.5) * 6;
+      arr[i * 3 + 2] = (deterministicRand(i * 3 + 3) - 0.5) * 6;
     }
     return arr;
   }, [count]);

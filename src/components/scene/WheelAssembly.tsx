@@ -258,6 +258,11 @@ export function WheelAssembly() {
     };
   }, [textures]);
 
+  const materialsRef = useRef(materials);
+  useEffect(() => {
+    materialsRef.current = materials;
+  }, [materials]);
+
   // Rotor drilled holes (instanced)
   const rotorHolesRef = useRef<THREE.InstancedMesh>(null);
   useEffect(() => {
@@ -298,6 +303,7 @@ export function WheelAssembly() {
   // Frame loop: read mutable sceneState ref and damp all transforms + materials
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
+    const mats = materialsRef.current;
 
     // 1. Pointer tilt (up to 6 degrees = 0.1047 rad)
     if (rootRef.current) {
@@ -454,8 +460,9 @@ export function WheelAssembly() {
     });
 
     // 5. Rotor heat emissive glow
-    materials.rotorMat.emissiveIntensity = THREE.MathUtils.damp(
-      materials.rotorMat.emissiveIntensity,
+    const rotorMat = mats.rotorMat;
+    rotorMat.emissiveIntensity = THREE.MathUtils.damp(
+      rotorMat.emissiveIntensity,
       sceneState.rotorHeat * 2.2,
       6,
       dt
@@ -463,12 +470,11 @@ export function WheelAssembly() {
 
     // 6. X-Ray blueprint blend
     const xr = sceneState.xray;
-    const allMats = Object.values(materials);
-    allMats.forEach((mat) => {
+    Object.values(mats).forEach((mat) => {
       if (xr > 0.02) {
         mat.transparent = true;
         mat.opacity = THREE.MathUtils.lerp(1, 0.24, xr);
-        if ("emissive" in mat && mat !== materials.rotorMat) {
+        if ("emissive" in mat && mat !== rotorMat) {
           mat.emissive.set("#6FD3C1");
           mat.emissiveIntensity = xr * 0.45;
         }
@@ -477,7 +483,7 @@ export function WheelAssembly() {
         mat.transparent = false;
         mat.opacity = 1;
         mat.wireframe = false;
-        if ("emissive" in mat && mat !== materials.rotorMat) {
+        if ("emissive" in mat && mat !== rotorMat) {
           mat.emissiveIntensity = 0;
         }
       }

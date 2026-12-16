@@ -33,7 +33,10 @@ export function BookingFlow({ onDone }: { onDone?: () => void }) {
   const [baseDateISO, setBaseDateISO] = useState<string>("2026-12-16");
 
   useEffect(() => {
-    setBaseDateISO(new Date().toISOString().slice(0, 10));
+    const id = requestAnimationFrame(() => {
+      setBaseDateISO(new Date().toISOString().slice(0, 10));
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const days = useMemo(

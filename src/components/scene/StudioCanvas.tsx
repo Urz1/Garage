@@ -34,18 +34,17 @@ export function StudioCanvas() {
   const reducedMotion = useAppStore((s) => s.reducedMotion);
   const [dpr, setDpr] = useState<[number, number]>([1, 2]);
   const [effectsEnabled, setEffectsEnabled] = useState(true);
-  const [webglAvailable, setWebglAvailable] = useState(true);
-
-  useEffect(() => {
+  const [webglAvailable] = useState(() => {
+    if (typeof document === "undefined") return true;
     try {
       const canvas = document.createElement("canvas");
-      const gl =
-        canvas.getContext("webgl2") || canvas.getContext("webgl");
-      if (!gl) setWebglAvailable(false);
+      return Boolean(
+        canvas.getContext("webgl2") || canvas.getContext("webgl")
+      );
     } catch {
-      setWebglAvailable(false);
+      return false;
     }
-  }, []);
+  });
 
   // Reduced-motion or WebGL unavailable fallback
   if (reducedMotion || !webglAvailable) {

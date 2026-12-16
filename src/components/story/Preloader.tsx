@@ -12,10 +12,7 @@ export function Preloader() {
 
   // Safety fallback in case assets finish or reduced motion is active
   useEffect(() => {
-    if (reducedMotion) {
-      setDismissed(true);
-      return;
-    }
+    if (reducedMotion) return;
     const maxTimer = setTimeout(() => setDismissed(true), 3200);
     return () => clearTimeout(maxTimer);
   }, [reducedMotion]);
@@ -27,7 +24,7 @@ export function Preloader() {
     }
   }, [isLoaded]);
 
-  if (dismissed) return null;
+  if (reducedMotion || dismissed) return null;
 
   const pct = Math.min(100, Math.round(loadProgress));
   // Needle sweeps from -120deg to +120deg

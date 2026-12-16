@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { ContactShadows, useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -10,17 +10,31 @@ export function GarageFloor() {
   const groupRef = useRef<THREE.Group>(null);
   const matRef = useRef<THREE.MeshStandardMaterial>(null);
 
-  const [diffMap, roughMap] = useTexture([
+  const [rawDiff, rawRough] = useTexture([
     "/assets/textures/garage_floor_diff_1k.jpg",
     "/assets/textures/garage_floor_rough_1k.jpg",
   ]);
 
+  const { diffMap, roughMap } = useMemo(() => {
+    const d = rawDiff.clone();
+    d.wrapS = d.wrapT = THREE.RepeatWrapping;
+    d.repeat.set(4, 4);
+    d.colorSpace = THREE.SRGBColorSpace;
+    d.needsUpdate = true;
+
+    const r = rawRough.clone();
+    r.wrapS = r.wrapT = THREE.RepeatWrapping;
+    r.repeat.set(4, 4);
+    r.needsUpdate = true;
+
+    return { diffMap: d, roughMap: r };
+  }, [rawDiff, rawRough]);
+
   useEffect(() => {
-    diffMap.wrapS = diffMap.wrapT = THREE.RepeatWrapping;
-    diffMap.repeat.set(4, 4);
-    diffMap.colorSpace = THREE.SRGBColorSpace;
-    roughMap.wrapS = roughMap.wrapT = THREE.RepeatWrapping;
-    roughMap.repeat.set(4, 4);
+    return () => {
+      diffMap.dispose();
+      roughMap.dispose();
+    };
   }, [diffMap, roughMap]);
 
   useFrame((_, delta) => {
