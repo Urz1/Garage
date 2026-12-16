@@ -7,10 +7,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BRAND, CHAPTERS } from "@/content/brand";
 import { createMasterTimeline } from "@/lib/timeline";
 import { useAppStore } from "@/lib/store";
+import dynamic from "next/dynamic";
 import { HeaderBar } from "./HeaderBar";
 import { ChapterProgress } from "./ChapterProgress";
 import { ChapterHud } from "./ChapterHud";
 import { Preloader } from "./Preloader";
+
+const BookingSheet = dynamic(
+  () => import("@/components/booking/BookingSheet").then((m) => m.BookingSheet),
+  { ssr: false }
+);
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -102,6 +108,7 @@ export function StoryClientShell({
   return (
     <div className="relative min-h-screen bg-[#0B0F14] text-[#F4F1EA]">
       <Preloader />
+      <BookingSheet />
       <HeaderBar />
       <ChapterProgress />
       <ChapterHud />

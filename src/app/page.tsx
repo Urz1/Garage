@@ -1,5 +1,6 @@
 import { StoryClientShell } from "@/components/story/StoryClientShell";
 import { SceneViewport } from "@/components/scene/SceneViewport";
+import { BookingFlow } from "@/components/booking/BookingFlow";
 
 export default function HomePage() {
   return (
@@ -10,12 +11,7 @@ export default function HomePage() {
           <p className="font-mono-tech text-xs uppercase tracking-widest text-[#6FD3C1] mb-2">
             07 / BOOKING
           </p>
-          <h2 className="font-display text-3xl font-bold mb-2">
-            Book your bay in 30 seconds
-          </h2>
-          <p className="text-sm text-[#C9D1D9]">
-            Booking flow initializes in Milestone 6.
-          </p>
+          <BookingFlow />
         </div>
       }
       loyaltySlot={
