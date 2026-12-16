@@ -9,6 +9,8 @@ import { createMasterTimeline } from "@/lib/timeline";
 import { useAppStore } from "@/lib/store";
 import { HeaderBar } from "./HeaderBar";
 import { ChapterProgress } from "./ChapterProgress";
+import { ChapterHud } from "./ChapterHud";
+import { Preloader } from "./Preloader";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -99,8 +101,10 @@ export function StoryClientShell({
 
   return (
     <div className="relative min-h-screen bg-[#0B0F14] text-[#F4F1EA]">
+      <Preloader />
       <HeaderBar />
       <ChapterProgress />
+      <ChapterHud />
 
       {/* Fixed 3D viewport behind the scroll story */}
       <div

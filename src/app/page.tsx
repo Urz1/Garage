@@ -1,11 +1,10 @@
 import { StoryClientShell } from "@/components/story/StoryClientShell";
+import { SceneViewport } from "@/components/scene/SceneViewport";
 
 export default function HomePage() {
   return (
     <StoryClientShell
-      sceneSlot={
-        <div className="h-full w-full bg-[radial-gradient(circle_at_60%_45%,rgba(111,211,193,0.08),transparent_55%),#0B0F14]" />
-      }
+      sceneSlot={<SceneViewport />}
       bookingSlot={
         <div className="glass-panel p-6 md:p-8">
           <p className="font-mono-tech text-xs uppercase tracking-widest text-[#6FD3C1] mb-2">
