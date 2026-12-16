@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0f14;
+  --panel: #1a1f26;
+  --panel-glass: rgba(26, 31, 38, 0.72);
+  --line: #2a313b;
+  --text: #f4f1ea;
+  --text-2: #c9d1d9;
+  --accent: #ff5a1f;
+  --hud: #6fd3c1;
+  --success: #4ade80;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-hud: var(--hud);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.glass-panel {
+  background: var(--panel-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* Focus rings in HUD cyan */
+:focus-visible {
+  outline: 2px solid var(--hud);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4654;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
